@@ -1053,7 +1053,8 @@ test('GitHub 배포용 헤더: @version · @updateURL · @downloadURL', () => {
 });
 
 test('업로드 대상 파일에 개인 PC 경로·이메일 없음', () => {
-  const tracked = [MAIN, LOADER_EXAMPLE, path.join(root, 'README.md'), path.join(root, 'CLAUDE.md'), fileURLToPath(import.meta.url)];
+  const tracked = [MAIN, LOADER_EXAMPLE, path.join(root, 'README.md'), path.join(root, 'CLAUDE.md'), fileURLToPath(import.meta.url),
+    ...fs.readdirSync(path.join(root, 'tools')).map((f) => path.join(root, 'tools', f))];
   // 검사용 정규식 자체가 걸리지 않도록 조각으로 만든다
   const bad = new RegExp(['C:[\\\\/]Users[\\\\/](?!내사용자이름|\\{)', '@gmail\\.com'].join('|'), 'i');
   for (const f of tracked) {
@@ -1080,6 +1081,34 @@ test('본 스크립트가 요청하는 모든 호스트가 @connect 에 있음',
   urlHosts.forEach((x) => hosts.add(x));
   for (const hst of hosts) assert.ok(mainH.connect.includes(hst), `${hst} 가 @connect 에 없음`);
   assert.ok(hosts.size >= 3);
+});
+
+test('포맷 백업/복구 도구 (tools/)', () => {
+  const T = (f) => path.join(root, 'tools', f);
+  const restore = fs.readFileSync(T('restore.ps1'));
+  const backup = fs.readFileSync(T('make-format-backup.ps1'));
+  // Windows PowerShell 5.1 은 BOM 없는 UTF-8 의 한글을 깨뜨린다
+  for (const [n, b] of [['restore.ps1', restore], ['make-format-backup.ps1', backup]]) {
+    assert.deepEqual([...b.subarray(0, 3)], [0xef, 0xbb, 0xbf], `${n} 은 UTF-8 BOM 필요`);
+  }
+  const rs = restore.toString('utf8');
+  // 복구 스크립트의 저장소 주소 = 스크립트 헤더의 저장소
+  const home = mainH.homepageURL[0];
+  assert.ok(rs.includes(`'${home}.git'`), 'restore.ps1 저장소 주소가 @homepageURL 과 다름');
+  assert.ok(rs.includes(mainH.updateURL[0].replace(/discord186363i-hash/, '$RepoOwner').replace('kone-toolkit/main', '$RepoName/main')), '설치 링크');
+  for (const id of ['Git.Git', 'GitHub.cli', 'OpenJS.NodeJS.LTS']) assert.ok(rs.includes(`'${id}'`), id);
+  assert.ok(!/2>&1 \| Out-Host/.test(rs), 'git 진행 메시지를 오류로 바꾸는 2>&1 금지 (PS 5.1)');
+  // Claude 기록 폴더 이름 규칙: 영문·숫자 외 글자 → '-'
+  assert.ok(rs.includes("-replace '[^A-Za-z0-9]', '-'"));
+  assert.equal('C:\\Users\\a\\Documents\\claude\\kone'.replace(/[^A-Za-z0-9]/g, '-'), 'C--Users-a-Documents-claude-kone');
+  // 백업에는 로그인 정보가 들어가면 안 된다
+  const bs = backup.toString('utf8');
+  assert.ok(!/credentials/i.test(bs.replace(/\.credentials\.json 등 로그인 정보는 넣지 않는다/, '')), '백업에 로그인 정보 포함 금지');
+  assert.match(bs, /claude-projects/);
+  // bat: CRLF + restore.ps1 호출
+  const bat = fs.readFileSync(T('복구하기.bat'), 'utf8');
+  assert.ok(bat.includes('\r\n') && !/[^\r]\n/.test(bat), '복구하기.bat 은 CRLF');
+  assert.match(bat, /-ExecutionPolicy Bypass -File "%~dp0restore\.ps1"/);
 });
 
 if (hasLoader) test('내 로더의 @require 가 본 스크립트 파일을 가리킴', () => {

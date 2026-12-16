@@ -23,6 +23,14 @@
 - 업로드 금지: `loader.user.js`(개인 경로, `.gitignore`). verify.mjs 가 업로드 대상 파일에 `C:\Users\{사용자}` 형태의 실제 경로·Gmail 주소가 없는지 검사. 이 문서에서도 사용자 폴더는 `{사용자}` 로 쓴다.
 - Tampermonkey 저장소(설정·즐겨찾기·캐시)는 **스크립트별로 따로**다 → 로더판과 배포판은 즐겨찾기를 공유하지 않는다 (즐겨찾기 탭 JSON 내보내기/가져오기로 옮김). 두 개를 동시에 켜면 UI 가 두 번 붙으므로 하나만 켠다.
 
+## 포맷 백업 / 자동 복구 (2026-12-16, `tools/`)
+- 사용자가 "포맷 백업 만들어 줘" 하면: `powershell -ExecutionPolicy Bypass -File tools\make-format-backup.ps1` → `문서\kone-포맷백업-yyyyMMdd.zip`.
+  담는 것: `복구하기.bat`·`restore.ps1`·`포맷-복구-안내.txt` + `백업\` { `kone-toolkit.bundle`(git 전체 사본), `loader.user.js`, `claude-projects\<프로젝트명>\`(대화 기록·memory, **`.credentials.json` 등 로그인 정보 제외**), `fonts\Hakgyoansim*`, `즐겨찾기\`(다운로드 폴더의 최신 `kone-toolkit-*.json`), `백업정보.txt`, 커밋 안 한 파일은 `작업중\` }.
+  만들기 전에 즐겨찾기 JSON 내보내기를 먼저 하라고 안내. ZIP 은 대화 기록이 있어 공개 GitHub 에 올리지 않는다.
+- `복구하기.bat`(ASCII·CRLF) → `restore.ps1`: winget 으로 Git.Git / GitHub.cli / OpenJS.NodeJS.LTS 확인·설치 → `git clone`(실패 시 bundle) → git 작성자 숨김 메일 설정 → `loader.user.js` 의 `@require` 를 새 경로로 → 대화 기록을 `~\.claude\projects\<새 경로의 영숫자 외 글자를 '-' 로>` 에 덮어쓰지 않고 복사(robocopy /XC /XN /XO) → 글꼴 HKCU 설치 → 즐겨찾기 JSON 을 다운로드 폴더로 → verify → (선택) gh 로그인·Tampermonkey/설치 링크 열기. 다시 실행해도 안전(이미 있으면 pull/건너뜀).
+- 시험 실행: `-Target -ClaudeDir -Downloads -NoInstall -NoFont -NoLogin -NoBrowser` 로 임시 폴더에 리허설 (2026-12-16 통과: GitHub 복제·bundle 복구·재실행·검증 89개).
+- 주의 (PS 5.1): ps1 은 **UTF-8 BOM** 필수(한글 깨짐), 외부 프로그램에 `2>&1` 금지(git 진행 메시지가 오류로 바뀌어 중단됨), ZIP 은 `ZipArchive` 로 '/' 경로·UTF-8 이름. verify.mjs 가 검사.
+
 ## 화면에 붙는 요소 (모두 Shadow DOM 으로 kone 스타일과 격리)
 
 | 요소 | 내용 |

@@ -52,12 +52,24 @@
    git push
    ```
 
+## 💾 포맷 / 새 PC 로 옮길 때 (관리자용)
+
+1. 포맷 전: 툴킷 **[즐겨찾기 라이브러리] → [JSON 내보내기]** 후, 프로젝트 폴더에서
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File tools\make-format-backup.ps1
+   ```
+   → `문서\kone-포맷백업-날짜.zip` 이 생깁니다. USB·구글 드라이브로 옮겨 두세요. (Claude 대화 기록이 들어 있으니 공개 장소에 올리지 마세요)
+2. 포맷 후: ZIP 압축을 풀고 **`복구하기.bat`** 더블클릭.
+   Git·GitHub CLI·Node.js 설치 확인/자동 설치 → 이 저장소 내려받기(실패 시 ZIP 안의 사본) → 개발 로더 경로 맞추기 → Claude 대화 기록·글꼴·즐겨찾기 복원 → 자동 검증까지 알아서 합니다. 자세한 순서는 ZIP 안의 `포맷-복구-안내.txt`.
+
 ## 📁 파일 구성
 
 | 파일 | 내용 |
 |---|---|
 | `kone-toolkit.user.js` | 본 스크립트 (이것만 설치하면 됩니다) |
 | `loader.example.user.js` | 개발용 로더 예시 — 내 PC 의 파일을 바로 불러와 고치면서 확인할 때만 사용 |
+| `tools/make-format-backup.ps1` | 포맷 전 백업 ZIP 만들기 |
+| `tools/restore.ps1`, `tools/복구하기.bat` | 포맷 후 자동 복구 (ZIP 안에 함께 들어감) |
 | `tests/verify.mjs` | 자동 검증 (Node.js 로 실행) |
 | `tests/fixtures/` | 검증용 DLsite·Steam·번역 응답 샘플 |
 

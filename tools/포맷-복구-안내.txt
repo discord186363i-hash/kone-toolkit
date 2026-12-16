@@ -1,0 +1,37 @@
+﻿kone 툴킷 — 포맷 후 복구 안내
+==============================
+
+[포맷 전]  (이미 이 ZIP 을 만들었다면 1~2 만 확인)
+ 1. kone.gg → 오른쪽 아래 툴킷 버튼 → [즐겨찾기 라이브러리] → [JSON 내보내기]
+ 2. Claude 에게 "포맷 백업 다시 만들어 줘" 라고 하면 최신 대화·즐겨찾기까지 담아 다시 만들어 줌
+ 3. 완성된 kone-포맷백업-날짜.zip 을 USB 나 구글 드라이브로 옮기기
+    ※ 대화 기록이 들어 있으니 공개 GitHub 에는 올리지 말 것
+
+[포맷 후]
+ 1. Chrome 설치 → 이 ZIP 을 바탕화면 등에 내려받기
+ 2. ZIP 을 오른쪽 클릭 → [모두 압축 풀기] → [압축 풀기]
+ 3. 풀린 폴더에서 [복구하기.bat] 더블클릭
+    - "Windows의 PC 보호" 파란 창이 뜨면: [추가 정보] → [실행]
+    - 프로그램 설치 중 "이 앱이 디바이스를 변경할 수 있도록…" 창이 뜨면: [예]
+ 4. 검은 창이 알아서 진행합니다 (5~10분)
+    - Git · GitHub CLI · Node.js 확인 → 없으면 자동 설치
+    - GitHub(discord186363i-hash/kone-toolkit) 에서 최신 코드 내려받기
+      (GitHub 에 못 들어가면 ZIP 안의 사본으로 복구)
+    - 문서\claude\kone 폴더에 코드 · 개발 로더 · Claude 대화 기록 · 글꼴 복원
+    - 마지막에 묻는 질문:
+        "GitHub 에 로그인할까요?" → 고친 걸 올릴 거면 Y (브라우저에서 코드 입력 → Authorize)
+        "Tampermonkey 설치 페이지를 열까요?" → Y
+ 5. Chrome 에서 Tampermonkey 설치
+    → 확장 프로그램 관리 → Tampermonkey [세부정보] → '사용자 스크립트 허용' 켜기
+    → 두 번째 탭(툴킷 설치 링크)에서 [설치]
+ 6. 툴킷 → [즐겨찾기 라이브러리] → [JSON 가져오기] → [다운로드] 폴더의 kone-toolkit-즐겨찾기-날짜.json
+ 7. 툴킷 → [진단/설정] 에서 화면 테마(다크) 등 설정 다시 고르기
+
+[Claude 로 이어서 작업하기]
+ - Claude 데스크톱 앱 설치 → Code 탭에서 폴더 "문서\claude\kone" 선택
+ - "포맷 후 복구했어, 이어서 작업하자" 라고 말하면 됨
+   (CLAUDE.md 에 지금까지의 규칙·결정이 정리돼 있어 바로 이어서 수정 가능.
+    예전 대화 원본도 복원돼 있어서 필요하면 Claude 가 찾아 읽을 수 있음)
+
+설치 링크 (Tampermonkey 설치 후 클릭):
+https://raw.githubusercontent.com/discord186363i-hash/kone-toolkit/main/kone-toolkit.user.js
