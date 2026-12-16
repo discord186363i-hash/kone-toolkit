@@ -15,6 +15,14 @@
 | `.gitignore` | `loader.user.js`·로그·OS 임시 파일 제외 |
 | `tests/verify.mjs` | 자동 검증 (Base64 도구·자동 해독·오탐 방지, 코드 감지·바로가기 URL, 번역표, 파서, 캐시 TTL, 즐겨찾기, 헤더 교차 대조) |
 
+## GitHub 배포 (2026-12-16)
+- 공개 저장소: https://github.com/discord186363i-hash/kone-toolkit (`main` 브랜치). git 작성자 이메일은 GitHub 숨김 주소(`...@users.noreply.github.com`, 저장소 로컬 설정)를 써서 개인 메일이 공개 기록에 남지 않게 한다.
+- 설치/자동 업데이트 주소 = `@updateURL`·`@downloadURL` = `https://raw.githubusercontent.com/discord186363i-hash/kone-toolkit/main/kone-toolkit.user.js`.
+  **기능을 고쳐 올릴 때는 `@version` 을 반드시 올린다** (안 올리면 Tampermonkey 가 업데이트를 감지하지 못함). verify.mjs 가 헤더 형식을 검사한다.
+- 올리는 순서: 검증 2개 통과 → `git add -A` → `git commit -m "..."` → `git push`. git·gh 는 winget 으로 설치됨, `gh auth` 로그인 완료 (PATH 가 갱신되지 않은 셸에서는 Machine/User Path 를 다시 읽어 실행).
+- 업로드 금지: `loader.user.js`(개인 경로, `.gitignore`). verify.mjs 가 업로드 대상 파일에 `C:\Users\{사용자}` 형태의 실제 경로·Gmail 주소가 없는지 검사. 이 문서에서도 사용자 폴더는 `{사용자}` 로 쓴다.
+- Tampermonkey 저장소(설정·즐겨찾기·캐시)는 **스크립트별로 따로**다 → 로더판과 배포판은 즐겨찾기를 공유하지 않는다 (즐겨찾기 탭 JSON 내보내기/가져오기로 옮김). 두 개를 동시에 켜면 UI 가 두 번 붙으므로 하나만 켠다.
+
 ## 화면에 붙는 요소 (모두 Shadow DOM 으로 kone 스타일과 격리)
 
 | 요소 | 내용 |
